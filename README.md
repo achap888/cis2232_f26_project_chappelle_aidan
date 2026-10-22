@@ -40,8 +40,8 @@ Main Color:  Brescian Blue
 
 ## Calculation
 
-The app will calculate the “delta”, or difference, between drivers’ accumulated lap times over each lap of the race. The sums of each driver’s lap times will be used to determine their final position on the leaderboard and then display the winners of the race.
+The app will calculate the “delta”, or difference, between drivers’ accumulated lap times over each lap of the race. 
 
 ## Report Details
 
-To be determined in future sprint
+The sums of each driver’s lap times will be used to determine their final position on the leaderboard and then display the winners of the race ordered from fastest time to slowest time.
