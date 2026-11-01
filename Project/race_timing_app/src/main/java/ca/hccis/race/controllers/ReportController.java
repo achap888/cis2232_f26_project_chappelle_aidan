@@ -1,9 +1,9 @@
 package ca.hccis.race.controllers;
 
-import ca.hccis.race.bo.SkillsAssessmentSquashTechnicalBO;
-import ca.hccis.race.dao.SkillsAssessmentSquashTechnicalDAO;
-import ca.hccis.race.entity.ReportSquash;
-import ca.hccis.race.jpa.entity.SkillsAssessmentSquashTechnical;
+import ca.hccis.race.bo.ReportBO;
+import ca.hccis.race.entity.RaceEvent;
+import ca.hccis.race.bo.RaceEventBO;
+import ca.hccis.race.entity.ReportInput;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -12,8 +12,11 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import jakarta.servlet.http.HttpSession;
-import java.util.ArrayList;
 
+import java.util.ArrayList;
+// TODO 3 DONE - Create the Controller class for the report. The Controller should handle these actions:
+// --> Send to respective menu input view.
+// --> Process the report by invoking the model functionality to run the report logic and then send the user to the view to allow viewing the results.
 /**
  * Controller to administer reports of the project.
  *
@@ -44,33 +47,18 @@ public class ReportController {
     }
 
     /**
-     * Method to send user to the athlete/assessor name report.
+     * Method to send user to the player name report.
      *
      * @param model
      * @return view for list
      * @author BJM
      * @since 2025-10-06
      */
-    @RequestMapping("/squash/name")
-    public String reportSquashName(Model model) {
-        logger.info("Running the reports controller squash name method");
-        model.addAttribute("reportInput",new ReportSquash());
-        return "report/reportSquashName";
-    }
-
-    /**
-     * Method to send user to the score name report.
-     *
-     * @param model
-     * @return view for list
-     * @author BJM
-     * @since 2025-10-09
-     */
-    @RequestMapping("/squash/score")
-    public String reportSquashScore(Model model) {
-        logger.info("Running the reports controller squash score method");
-        model.addAttribute("reportInput",new ReportSquash());
-        return "report/reportSquashScore";
+    @RequestMapping("/player/name")
+    public String reportPlayerName(Model model) {
+        logger.info("Running the reports controller player score method");
+        model.addAttribute("reportInput", new ReportInput());
+        return "report/reportPlayerName";
     }
 
 
@@ -78,64 +66,81 @@ public class ReportController {
      * Process the report - name
      *
      * @param model
-     * @param reportSquash Object containing inputs for the report
+     * @param reportInput Object containing inputs for the report
      * @return view to show report
      * @author BJM
      * @since 2025-10-06
      */
-    @RequestMapping("/squash/name/submit")
-    public String reportSquashNameSubmit(Model model, @ModelAttribute("reportInput") ReportSquash reportSquash) {
+    @RequestMapping("/player/name/submit")
+    public String reportPlayerNameSubmit(Model model, @ModelAttribute("reportInput") ReportInput reportInput) {
 
-        System.out.println("Name from input form:"+reportSquash.getName());
+        System.out.println("Name from input form:" + reportInput.getName());
 
-        //Write some model code to go to the db and get the appropriate assessments
-        //Add them to a collection in the ReportSquash class
-        SkillsAssessmentSquashTechnicalBO skillsAssessmentSquashTechnicalBO = new SkillsAssessmentSquashTechnicalBO();
-        ArrayList<SkillsAssessmentSquashTechnical> theList = skillsAssessmentSquashTechnicalBO.processSelectAllByAthleteAssessorName(reportSquash.getName());
-        reportSquash.setSkillsAssessmentSquashTechnicals(theList);
+        //Get all the applicable race matches from the database
+        RaceEventBO raceEventBO = new RaceEventBO();
+        ArrayList<RaceEvent> theList = raceEventBO.processSelectAllByName(reportInput.getName());
+        reportInput.setRaceEvents(theList);
 
         //Add a message in case the report does not contain any data
         if (theList != null && theList.isEmpty()) {
-            model.addAttribute("message", "No assessments found for that name");
+            model.addAttribute("message", "No matches found for that name");
             System.out.println("BJM - no data found");
         }
 
         //Put object in model so it can be used on the view (html)
-        model.addAttribute("reportInput", reportSquash);
+        model.addAttribute("reportInput", reportInput);
 
-        return "report/reportSquashName"; //Send user to another view.
+        return "report/reportPlayerName"; //Send user to another view.
+    }
+
+    /**
+     * Method to send user to the player score report.
+     *
+     * @param model
+     * @return view for list
+     * @author BJM
+     * @since 2026-10-16
+     */
+    @RequestMapping("/race/times")
+    public String reportRaceTimes(Model model, HttpSession session) {
+        logger.info("Running the reports controller player score method");
+
+        //get a list of all the player names
+        RaceEventBO raceEventBO = new RaceEventBO();
+        ArrayList<String> players = raceEventBO.getAllPlayerNames();
+        session.setAttribute("players", players);
+
+        model.addAttribute("reportInput", new ReportInput());
+        return "report/reportRaceTimes";
     }
 
     /**
      * Process the report - name
      *
      * @param model
-     * @param reportSquash Object containing inputs for the report
+     * @param reportInput Object containing inputs for the report
      * @return view to show report
      * @author BJM
-     * @since 2025-10-06
+     * @since 2026-10-19
      */
-    @RequestMapping("/squash/score/submit")
-    public String reportSquashScoreSubmit(Model model, @ModelAttribute("reportInput") ReportSquash reportSquash) {
+    @RequestMapping("/race/times/submit")
+    public String reportPlayerScoreSubmit(Model model, @ModelAttribute("reportInput") ReportInput reportInput) {
 
-        System.out.println("Min from input form:"+reportSquash.getMinScore());
+        System.out.println("Name from input form: " + reportInput.getName());
 
-        //Write some model code to go to the db and get the appropriate assessments
-        //Add them to a collection in the ReportSquash class
-        SkillsAssessmentSquashTechnicalDAO squashDAO = new SkillsAssessmentSquashTechnicalDAO();
-        ArrayList<SkillsAssessmentSquashTechnical> theList = squashDAO.selectAllByScoreMinMax(reportSquash.getMinScore(), reportSquash.getMaxScore());
-        reportSquash.setSkillsAssessmentSquashTechnicals(theList);
+        ReportBO.processPlayerScoreReport(reportInput);
 
         //Add a message in case the report does not contain any data
-        if (theList != null && theList.isEmpty()) {
-            model.addAttribute("message", "No assessments found for that name");
+        if (reportInput.getRaceEvents() != null && reportInput.getRaceEvents().isEmpty()) {
+            model.addAttribute("message", "No matches found for that name");
             System.out.println("BJM - no data found");
         }
 
         //Put object in model so it can be used on the view (html)
-        model.addAttribute("reportInput", reportSquash);
+        model.addAttribute("reportInput", reportInput);
+        model.addAttribute("squashMatchScoreSummaries", reportInput.getRaceEventTimesSummaries());
 
-        return "report/reportSquashScore"; //Send user to another view.
+        return "report/reportRaceTimes"; //Send user to another view.
     }
 
 

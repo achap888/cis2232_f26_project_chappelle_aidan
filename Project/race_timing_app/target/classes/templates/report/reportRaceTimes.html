@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Title</title>
+</head>
+<body>
+<style scoped="scoped">input:not(.hidden) {
+    display: inline-block;
+    float: right
+}
+
+.cd {
+    color: #F00 !important;
+    font-weight: bold;
+    margin-bottom: -48px
+}
+
+label {
+    margin-right: 8px
+}</style>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+
+<div class="container has-text-centered">
+    <h2 class="title is-2" th:text="#{label.report.race.times.report}">_</h2>
+
+    <form th:action="@{/report/race/times/submit}" method="post" class="wbb"
+          style="display:inline-block;text-align:left!important">
+        <!--        <label th:text="#{label.report.player.name.report}">Player Name: </label>-->
+        <!--        <input type="text"  th:field="${reportInput.name}"></input>-->
+
+        <label for="playerSelect">Choose a track:</label>
+        <select id="playerSelect" th:field="${reportInput.name}">
+            <option value="">-- Select --</option>
+            <option th:each="name : ${session.players}" th:value="${name}" th:text="${name}"></option>
+        </select>
+        <br/>
+        <label for="race-date">Select race date:</label>
+        <input type="date" id="race-date" th:field="${reportInput.startDate}"/>
+
+        <br></br>
+        <button style="display:block;margin-top:24px!important" class="centered">Submit</button>
+    </form>
+
+    </br></br>
+    <p th:if="${not #strings.isEmpty(message)}" th:text="${message}">not found</p>
+
+    <!-- 1. The Parent Container with Flexbox centering -->
+    <div style="width: 600px; height: 350px; display: flex; justify-content: center; align-items: center; margin: 0 auto;">
+
+        <!-- 2. An Inner Wrapper that sets the actual size of the chart -->
+        <div style="width: 400px; height: 250px; position: relative;">
+            <canvas id="reportChart"></canvas>
+        </div>
+
+    </div>
+
+    <script th:inline="javascript">
+        const matchData = [[${squashMatchScoreSummaries}]];
+        console.log('Match Data:', matchData);
+
+        const opponentNames = matchData.map(item => item.opponentPlayerName);
+        const points = matchData.map(item => item.totalRaceTime);
+        const opponentPoints = matchData.map(item => item.averageLapTime);
+
+        const ctx = document.getElementById('reportChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: opponentNames,
+                datasets: [
+                    {
+                        label: 'Total Race Time',
+                        data: points,
+                        borderWidth: 1,
+                        trendlineLinear: {
+                            style: 'rgba(54, 162, 235, .8)', // Swapped color to blue to match player points cleanly
+                            lineStyle: 'solid',
+                            width: 3
+                        }
+                    },
+                    {
+                        label: 'Average Lap Time',
+                        data: opponentPoints,
+                        borderWidth: 1,
+                        trendlineLinear: {
+                            style: 'rgba(255, 99, 132, .8)',
+                            lineStyle: 'solid',
+                            width: 3
+                        }
+                    }
+                ]
+            },
+            options: {
+                responsive: true,            // Crucial: Forces chart to calculate bounds based on its parent container
+                maintainAspectRatio: false,  // Crucial: Overrides Chart.js default aspect ratios
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+</div>
+
+<br></br>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

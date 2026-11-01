@@ -4,64 +4,82 @@
 # use bjmac_squash_skills_w26;
 
 #For localhost
-DROP DATABASE IF EXISTS cis2232_squash_scorer;
-CREATE DATABASE cis2232_squash_scorer;
-use cis2232_squash_scorer;
+DROP DATABASE IF EXISTS cis2232_race_timing;
+CREATE DATABASE cis2232_race_timing;
+use cis2232_race_timing;
 
 -- ------------------------------------------------------------------------------
 -- Note the table below to hold data associated with your project.  Expect one
 -- table with 7-9 fields.
 -- ------------------------------------------------------------------------------
 
-CREATE TABLE squash_match (
-                              id                  INT             NOT NULL AUTO_INCREMENT,
-                              matchDate           VARCHAR(10)    NOT NULL,
-                              createdDateTime     VARCHAR(100)   NOT NULL,
-                              player1Name         VARCHAR(100)    NOT NULL,
-                              player2Name         VARCHAR(100)    NOT NULL,
-                              player1Game1Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player2Game1Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player1Game2Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player2Game2Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player1Game3Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player2Game3Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player1Game4Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player2Game4Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player1Game5Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              player2Game5Score   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-                              winnerName          VARCHAR(100)    NOT NULL,
-                              PRIMARY KEY (id)
+CREATE TABLE RaceEvent (
+id                  INT              NOT NULL AUTO_INCREMENT,
+raceDate            VARCHAR(10)      NOT NULL,
+createdDateTime     VARCHAR(100)     NOT NULL,
+trackName           VARCHAR(100)     NOT NULL,
+driverName          VARCHAR(100)     NOT NULL,
+driverLapTime       DOUBLE UNSIGNED  NOT NULL DEFAULT 0.0,
+lapNumber           TINYINT UNSIGNED NOT NULL DEFAULT 0,
+raceTotalLaps       TINYINT UNSIGNED NOT NULL DEFAULT 0,
+PRIMARY KEY (id)
 );
 
-INSERT INTO squash_match
-(matchDate, createdDateTime, player1Name, player2Name,
- player1Game1Score, player2Game1Score,
- player1Game2Score, player2Game2Score,
- player1Game3Score, player2Game3Score,
- player1Game4Score, player2Game4Score,
- player1Game5Score, player2Game5Score,
- winnerName)
+INSERT INTO RaceEvent
+(raceDate, createdDateTime, trackName,
+ driverName, driverLapTime, lapNumber, raceTotalLaps)
 VALUES
--- 3-0 win
-('2026-09-01', '2026-09-01 19:45:12', 'Alice',  'Bob',    11, 5,  11, 7,  11, 9,  0, 0,   0, 0,   'Alice'),
--- 3-1 win
-('2026-09-03', '2026-09-03 20:10:05', 'Bob',    'Carlos', 11, 8,  9, 11,  11, 6,  11, 4,  0, 0,   'Bob'),
--- 3-2 win (deciding fifth game)
-('2026-09-05', '2026-09-05 18:30:40', 'Carlos', 'Dana',   11, 9,  8, 11,  11, 7,  6, 11,  11, 8, 'Carlos'),
--- 3-1 win with extended games (win by two)
-('2026-09-08', '2026-09-08 19:02:33', 'Dana',   'Alice',  12, 10, 11, 13, 11, 9,  14, 12, 0, 0,  'Dana'),
--- 3-1 win for player 2
-('2026-09-10', '2026-09-10 21:15:00', 'Alice',  'Carlos', 5, 11,  11, 8,  11, 13, 9, 11,  0, 0,  'Carlos'),
--- 3-0 shutout-style win
-('2026-09-12', '2026-09-12 17:50:21', 'Bob',    'Dana',   11, 3,  11, 6,  11, 8,  0, 0,   0, 0,   'Bob'),
--- 3-2 with extended fifth game
-('2026-09-15', '2026-09-15 20:40:18', 'Carlos', 'Bob',    9, 11,  11, 7,  8, 11,  11, 9,  11, 13, 'Bob'),
--- 3-1 win for player 2
-('2026-09-17', '2026-09-17 19:25:47', 'Alice',  'Dana',   4, 11,  6, 11,  11, 9,  3, 11,  0, 0,  'Dana');
+-- Brands Hatch, 2026-09-28 14:08:14, 5 laps, 3 drivers
+    -- Michael Schumacher
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 124.5, 1, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 119.8, 2, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 131.0, 3, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 124.7, 4, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 120.5, 5, 5),
+    -- Max Verstappen
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Max Verstappen', 102.3, 1, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Max Verstappen', 100.2, 2, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Max Verstappen', 107.4, 3, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Max Verstappen', 99.8, 4, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Max Verstappen', 101.9, 5, 5),
+    -- Mario Andretti
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 119.8, 1, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 121.4, 2, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 132.6, 3, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 124.5, 4, 5),
+('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 111.7, 5, 5),
 
-# ALTER TABLE SkillsAssessmentSquashTechnical
+-- Brands Hatch - identical to below, 2026-09-10
+    -- John Smith
+('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'John Smith', 124.0, 1, 3),
+('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'John Smith', 119.8, 2, 3),
+('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'John Smith', 120.7, 3, 3),
+    -- Jane Doe
+('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'Jane Doe', 122.9, 1, 3),
+('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'Jane Doe', 132.6, 2, 3),
+('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'Jane Doe', 129.5, 3, 3),
+
+-- Monza, 2026-09-28 12:34:56, 3 laps, 2 drivers - same date as above race
+    -- John Smith
+('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'John Smith', 124.0, 1, 3),
+('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'John Smith', 119.8, 2, 3),
+('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'John Smith', 120.7, 3, 3),
+    -- Jane Doe
+('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'Jane Doe', 122.9, 1, 3),
+('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'Jane Doe', 132.6, 2, 3),
+('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'Jane Doe', 129.5, 3, 3),
+
+-- Laguna Seca, 2026-09-10 10:15:24, 2 laps, 2 drivers
+    -- Bob
+('2026-09-10', '2026-09-10 10:15:24', 'Laguna Seca', 'Bob', 100.5, 1, 2),
+('2026-09-10', '2026-09-10 10:15:24', 'Laguna Seca', 'Bob', 99.9, 2, 2),
+    -- Alice
+('2026-09-10', '2026-09-10 10:15:24', 'Laguna Seca', 'Alice', 110.6, 1, 2),
+('2026-09-10', '2026-09-10 10:15:24', 'Laguna Seca', 'Alice', 112.9, 2, 2);
+
+# ALTER TABLE lapTimeAssessmentTechnical
 #     ADD PRIMARY KEY (id);
-# ALTER TABLE SkillsAssessmentSquashTechnical
+# ALTER TABLE lapTimeAssessmentTechnical
 #     MODIFY id int(4) NOT NULL AUTO_INCREMENT COMMENT 'This is the primary key',
 #     AUTO_INCREMENT = 1;
 
@@ -86,17 +104,17 @@ VALUES
 #
 #
 # CREATE TABLE CodeValue (
-#                            codeTypeId int(3) NOT NULL COMMENT 'see code_type table',
-#                            codeValueSequence int(3) NOT NULL,
-#                            englishDescription varchar(100) NOT NULL COMMENT 'English description',
-#                            englishDescriptionShort varchar(20) NOT NULL COMMENT 'English abbreviation for description',
-#                            frenchDescription varchar(100) DEFAULT NULL COMMENT 'French description',
-#                            frenchDescriptionShort varchar(20) DEFAULT NULL COMMENT 'French abbreviation for description',
-#                            sortOrder int(3) DEFAULT NULL COMMENT 'Sort order if applicable',
-#                            createdDateTime datetime DEFAULT NULL,
-#                            createdUserId varchar(20) DEFAULT NULL,
-#                            updatedDateTime datetime DEFAULT NULL,
-#                            updatedUserId varchar(20) DEFAULT NULL
+# codeTypeId int(3) NOT NULL COMMENT 'see code_type table',
+# codeValueSequence int(3) NOT NULL,
+# englishDescription varchar(100) NOT NULL COMMENT 'English description',
+# englishDescriptionShort varchar(20) NOT NULL COMMENT 'English abbreviation for description',
+# frenchDescription varchar(100) DEFAULT NULL COMMENT 'French description',
+# frenchDescriptionShort varchar(20) DEFAULT NULL COMMENT 'French abbreviation for description',
+# sortOrder int(3) DEFAULT NULL COMMENT 'Sort order if applicable',
+# createdDateTime datetime DEFAULT NULL,
+# createdUserId varchar(20) DEFAULT NULL,
+# updatedDateTime datetime DEFAULT NULL,
+# updatedUserId varchar(20) DEFAULT NULL
 # ) COMMENT='This will hold code values for the application.';
 #
 # ALTER TABLE CodeValue
