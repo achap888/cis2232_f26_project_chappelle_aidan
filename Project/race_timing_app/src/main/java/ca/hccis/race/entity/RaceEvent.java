@@ -1,9 +1,7 @@
 package ca.hccis.race.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import ca.hccis.race.util.CisUtility;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.ColumnDefault;
@@ -17,7 +15,20 @@ import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(name = "raceevent")
 public class RaceEvent {
+
+    public RaceEvent() {
+        this.setRaceDate(CisUtility.getCurrentDate("yyyy-MM-dd"));
+        this.setCreatedDateTime(CisUtility.getCurrentDate("yyyy-MM-dd hh:mm:ss"));
+        this.setTrackName("");
+        this.setDriverName("");
+        this.setDriverLapTime(0.0);
+        this.setLapNumber(0);
+        this.setRaceTotalLaps(0);
+
+    }
+
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Integer id;
 
@@ -26,9 +37,9 @@ public class RaceEvent {
     @Column(name = "raceDate", nullable = false, length = 10)
     private String raceDate;
 
-    @Size(max = 10)
+    @Size(max = 19)
     @NotNull
-    @Column(name = "createdDateTime", nullable = false, length = 10)
+    @Column(name = "createdDateTime", nullable = false, length = 19)
     private String createdDateTime;
 
     @Size(max = 100)
@@ -119,15 +130,4 @@ public class RaceEvent {
         this.raceTotalLaps = raceTotalLaps;
     }
 
-    @Override
-    public String toString() {
-        return "RaceLapTimeAssessment\n" +
-                "    raceDate           = '" + raceDate + "',\n" +
-                "    createdDateTime    = '" + createdDateTime + "',\n" +
-                "    trackName          = '" + trackName + "',\n" +
-                "    driverName         = '" + driverName + "',\n" +
-                "    driverLapTime      = " + driverLapTime + ",\n" +
-                "    lapNumber          = " + lapNumber + ",\n" +
-                "    raceTotalLaps      = " + raceTotalLaps + ",\n";
-    }
 }

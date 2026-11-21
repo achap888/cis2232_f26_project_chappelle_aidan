@@ -12,7 +12,6 @@ use cis2232_race_timing;
 -- Note the table below to hold data associated with your project.  Expect one
 -- table with 7-9 fields.
 -- ------------------------------------------------------------------------------
-
 CREATE TABLE RaceEvent (
 id                  INT              NOT NULL AUTO_INCREMENT,
 raceDate            VARCHAR(10)      NOT NULL,
@@ -29,7 +28,7 @@ INSERT INTO RaceEvent
 (raceDate, createdDateTime, trackName,
  driverName, driverLapTime, lapNumber, raceTotalLaps)
 VALUES
--- Brands Hatch, 2026-09-28 14:08:14, 5 laps, 3 drivers
+-- Brands Hatch, 2026-09-28, 5 laps, 3 drivers
     -- Michael Schumacher
 ('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 124.5, 1, 5),
 ('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Michael Schumacher', 119.8, 2, 5),
@@ -49,7 +48,7 @@ VALUES
 ('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 124.5, 4, 5),
 ('2026-09-28', '2026-09-28 14:08:14', 'Brands Hatch', 'Mario Andretti', 111.7, 5, 5),
 
--- Brands Hatch - identical to below, 2026-09-10
+-- Brands Hatch, 2026-09-10 - identical to Monza below
     -- John Smith
 ('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'John Smith', 124.0, 1, 3),
 ('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'John Smith', 119.8, 2, 3),
@@ -59,7 +58,7 @@ VALUES
 ('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'Jane Doe', 132.6, 2, 3),
 ('2026-09-10', '2026-09-10 12:34:56', 'Brands Hatch', 'Jane Doe', 129.5, 3, 3),
 
--- Monza, 2026-09-28 12:34:56, 3 laps, 2 drivers - same date as above race
+-- Monza, 2026-09-28, 3 laps, 2 drivers
     -- John Smith
 ('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'John Smith', 124.0, 1, 3),
 ('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'John Smith', 119.8, 2, 3),
@@ -69,7 +68,7 @@ VALUES
 ('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'Jane Doe', 132.6, 2, 3),
 ('2026-09-28', '2026-09-28 12:34:56', 'Autodromo Nationale Monza', 'Jane Doe', 129.5, 3, 3),
 
--- Laguna Seca, 2026-09-10 10:15:24, 2 laps, 2 drivers
+-- Laguna Seca, 2026-09-10, 2 laps, 2 drivers
     -- Bob
 ('2026-09-10', '2026-09-10 10:15:24', 'Laguna Seca', 'Bob', 100.5, 1, 2),
 ('2026-09-10', '2026-09-10 10:15:24', 'Laguna Seca', 'Bob', 99.9, 2, 2),

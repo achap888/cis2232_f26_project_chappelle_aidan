@@ -44,8 +44,14 @@ public class ReportBO {
             // Add up drivers' lap times and get average lap time
             double driverRaceTime = 0.0;
             double averageLapTime = 0.0;
-            for (int i = 0; i < current.getRaceTotalLaps(); i++) {
-                driverRaceTime += current.getDriverLapTime();
+            for (RaceEvent laps : theList) {
+                if (!laps.getDriverName().equals(current.getDriverName())) {
+                    continue;
+                }
+                if (!laps.getTrackName().equals(current.getTrackName())) {
+                    continue;
+                }
+                driverRaceTime += laps.getDriverLapTime();
             }
             averageLapTime = (driverRaceTime / current.getRaceTotalLaps());
 

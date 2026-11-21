@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!-- TODO 7 DONE - Add functionality is implemented. -->
+<!-- TODO 10 DONE - Validation is implemented for add and update functionality (using Spring Data JPA) -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle" th:text="#{label.add.edit}">
+        Label Add/Edit
+    </title>
+</head>
+
+<body>
+
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+<div class="container has-text-centered">
+
+    <!-- Add or Edit heading -->
+    <h2 class="title is-2"
+        th:if="${raceEvent.id != null}"
+        th:text="#{label.edit.order}">
+        Edit Match
+    </h2>
+
+    <h2 class="title is-2"
+        th:if="${raceEvent.id == null}"
+        th:text="#{label.add.order}">
+        Add Match
+    </h2>
+
+    <form th:object="${raceEvent}"
+          th:action="@{/raceevent/submit}"
+          method="post"
+          class="wbb"
+          style="display:inline-block;text-align:left!important">
+
+        <!-- Hidden ID field -->
+        <input type="hidden" th:field="${raceEvent.id}" />
+
+        <!-- Race Date -->
+        <p>
+            <label for="raceDate">Race Date:</label>
+            <input type="date" th:field="${raceEvent.raceDate}"
+                   id="raceDate" />
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('${raceEvent.raceDate}')}" th:errors="${raceEvent.raceDate}"></p>
+
+        <!-- Created Date/Time -->
+        <p>
+            <label for="createdDateTime">Created Date/Time:</label>
+            <input type="text" th:field="${raceEvent.createdDateTime}"
+                   id="createdDateTime"
+                   placeholder="YYYY-MM-DD HH:mm:ss" />
+        </p>
+        <p class="cd"
+           th:if="${#fields.hasErrors('createdDateTime')}"
+           th:errors="*{createdDateTime}"></p>
+
+        <!-- Track Name -->
+        <p>
+            <label for="trackName">Track Name:</label>
+            <input type="text" th:field="${raceEvent.trackName}"
+                   id="trackName" />
+        </p>
+        <p class="cd"
+           th:if="${#fields.hasErrors('trackName')}"
+           th:errors="*{trackName}"></p>
+
+        <!-- Driver Name -->
+        <p>
+            <label for="driverName">Driver Name:</label>
+            <input type="text" th:field="${raceEvent.driverName}"
+                   id="driverName" />
+        </p>
+        <p class="cd"
+           th:if="${#fields.hasErrors('driverName')}"
+           th:errors="*{driverName}"></p>
+
+        <!-- Driver Lap Time -->
+        <p>
+            <label for="driverLapTime">Driver Lap Time:</label>
+            <input type="text" th:field="${raceEvent.driverLapTime}"
+                   id="driverLapTime" />
+        </p>
+        <p class="cd"
+           th:if="${#fields.hasErrors('driverLapTime')}"
+           th:errors="*{driverLapTime}"></p>
+
+        <!-- Lap Number -->
+        <p>
+            <label for="lapNumber">Lap Number:</label>
+            <input type="number" th:field="${raceEvent.lapNumber}"
+                   id="lapNumber" />
+        </p>
+        <p class="cd"
+           th:if="${#fields.hasErrors('lapNumber')}"
+           th:errors="*{lapNumber}"></p>
+
+        <!-- Race Total Laps -->
+        <p>
+            <label for="raceTotalLaps">Race Total Laps:</label>
+            <input type="number" th:field="${raceEvent.raceTotalLaps}"
+                   id="raceTotalLaps" />
+        </p>
+        <p class="cd"
+           th:if="${#fields.hasErrors('raceTotalLaps')}"
+           th:errors="*{raceTotalLaps}"></p>
+
+        <!--        &lt;!&ndash; Player 2 &ndash;&gt;-->
+<!--        <p>-->
+<!--            <label for="player2Name">Player 2 Name:</label>-->
+<!--            <input type="text" th:field="*{player2Name}"-->
+<!--                   id="player2Name" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player2Name')}"-->
+<!--           th:errors="*{player2Name}"></p>-->
+
+<!--        &lt;!&ndash; Game 1 Scores &ndash;&gt;-->
+<!--        <h3>Game 1</h3>-->
+
+<!--        <p>-->
+<!--            <label for="player1Game1Score">Player 1 Score:</label>-->
+<!--            <input type="number" th:field="*{player1Game1Score}"-->
+<!--                   id="player1Game1Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player1Game1Score')}"-->
+<!--           th:errors="*{player1Game1Score}"></p>-->
+
+<!--        <p>-->
+<!--            <label for="player2Game1Score">Player 2 Score:</label>-->
+<!--            <input type="number" th:field="*{player2Game1Score}"-->
+<!--                   id="player2Game1Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player2Game1Score')}"-->
+<!--           th:errors="*{player2Game1Score}"></p>-->
+
+<!--        &lt;!&ndash; Game 2 Scores &ndash;&gt;-->
+<!--        <h3>Game 2</h3>-->
+
+<!--        <p>-->
+<!--            <label for="player1Game2Score">Player 1 Score:</label>-->
+<!--            <input type="number" th:field="*{player1Game2Score}"-->
+<!--                   id="player1Game2Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player1Game2Score')}"-->
+<!--           th:errors="*{player1Game2Score}"></p>-->
+
+<!--        <p>-->
+<!--            <label for="player2Game2Score">Player 2 Score:</label>-->
+<!--            <input type="number" th:field="*{player2Game2Score}"-->
+<!--                   id="player2Game2Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player2Game2Score')}"-->
+<!--           th:errors="*{player2Game2Score}"></p>-->
+
+<!--        &lt;!&ndash; Game 3 Scores &ndash;&gt;-->
+<!--        <h3>Game 3</h3>-->
+
+<!--        <p>-->
+<!--            <label for="player1Game3Score">Player 1 Score:</label>-->
+<!--            <input type="number" th:field="*{player1Game3Score}"-->
+<!--                   id="player1Game3Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player1Game3Score')}"-->
+<!--           th:errors="*{player1Game3Score}"></p>-->
+
+<!--        <p>-->
+<!--            <label for="player2Game3Score">Player 2 Score:</label>-->
+<!--            <input type="number" th:field="*{player2Game3Score}"-->
+<!--                   id="player2Game3Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player2Game3Score')}"-->
+<!--           th:errors="*{player2Game3Score}"></p>-->
+
+<!--        &lt;!&ndash; Game 4 Scores &ndash;&gt;-->
+<!--        <h3>Game 4</h3>-->
+
+<!--        <p>-->
+<!--            <label for="player1Game4Score">Player 1 Score:</label>-->
+<!--            <input type="number" th:field="*{player1Game4Score}"-->
+<!--                   id="player1Game4Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player1Game4Score')}"-->
+<!--           th:errors="*{player1Game4Score}"></p>-->
+
+<!--        <p>-->
+<!--            <label for="player2Game4Score">Player 2 Score:</label>-->
+<!--            <input type="number" th:field="*{player2Game4Score}"-->
+<!--                   id="player2Game4Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player2Game4Score')}"-->
+<!--           th:errors="*{player2Game4Score}"></p>-->
+
+<!--        &lt;!&ndash; Game 5 Scores &ndash;&gt;-->
+<!--        <h3>Game 5</h3>-->
+
+<!--        <p>-->
+<!--            <label for="player1Game5Score">Player 1 Score:</label>-->
+<!--            <input type="number" th:field="*{player1Game5Score}"-->
+<!--                   id="player1Game5Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player1Game5Score')}"-->
+<!--           th:errors="*{player1Game5Score}"></p>-->
+
+<!--        <p>-->
+<!--            <label for="player2Game5Score">Player 2 Score:</label>-->
+<!--            <input type="number" th:field="*{player2Game5Score}"-->
+<!--                   id="player2Game5Score" min="0" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('player2Game5Score')}"-->
+<!--           th:errors="*{player2Game5Score}"></p>-->
+
+<!--        &lt;!&ndash; Winner &ndash;&gt;-->
+<!--        <p>-->
+<!--            <label for="winnerName">Winner Name:</label>-->
+<!--            <input type="text" th:field="*{winnerName}"-->
+<!--                   id="winnerName" />-->
+<!--        </p>-->
+<!--        <p class="cd"-->
+<!--           th:if="${#fields.hasErrors('winnerName')}"-->
+<!--           th:errors="*{winnerName}"></p>-->
+
+        <!-- Submit button -->
+        <button type="submit"
+                style="display:block;margin-top:24px!important"
+                class="centered"
+                th:text="#{label.submit}">
+            Submit
+        </button>
+
+    </form>
+
+</div>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+</body>
+</html>

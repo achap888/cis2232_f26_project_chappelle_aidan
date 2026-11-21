@@ -12,7 +12,6 @@ use cis2232_race_timing;
 -- Note the table below to hold data associated with your project.  Expect one
 -- table with 7-9 fields.
 -- ------------------------------------------------------------------------------
-
 CREATE TABLE RaceEvent (
 id                  INT              NOT NULL AUTO_INCREMENT,
 raceDate            VARCHAR(10)      NOT NULL,

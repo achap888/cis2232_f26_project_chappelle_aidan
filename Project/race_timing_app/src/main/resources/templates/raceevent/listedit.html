@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<!--Thanks to Ferhad, Francisco, and Carter from grad 2022 for the styling on this page.-->
+<!-- TODO 9 DONE - Update functionality is implemented. -->
+<!-- TODO 11 DONE - Validation is implemented for add and update functionality (using Spring Data JPA) -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle" th:text="${session.title}">Topic List</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container my-4">
+    <h2 class="mb-3 text-center title">Squash Match List for Edit</h2>
+    <h2 class="mb-3 text-center error" th:if="${not #strings.isEmpty(messageError)}" th:text="${messageError}">Message
+        from controller</h2>
+    <h2 class="mb-3 text-center success" th:if="${not #strings.isEmpty(messageSuccess)}" th:text="${messageSuccess}">
+        Message success from controller</h2>
+
+    <div class="table-responsive">
+        <form action="#" th:action="@{/raceevent/list/edit/submit}" th:object="${form}"
+              method="post">
+            <fieldset>
+                <input type="submit" id="submitButton" th:value="Save">
+                <input type="reset" id="resetButton" name="reset" th:value="Reset"/>
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark text-center">
+                    <tr>
+                        <th>ID</th>
+                        <th>Race Date</th>
+                        <th>Created Date/Time</th>
+                        <th>Track Name</th>
+                        <th>Driver Name</th>
+
+                        <th>Driver Lap Time</th>
+                        <th>Lap Number</th>
+
+                        <th>Race Total Laps</th>
+
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+<!--                    <tr th:each="book, itemStat : *{books}">-->
+<!--                        <td><input th:field="*{books[__${itemStat.index}__].title}" /></td>-->
+<!--                        <td><input th:field="*{books[__${itemStat.index}__].author}" /></td>-->
+
+                    <tr th:each="current,itemStat : ${form.raceEvents}">
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].id}"/></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].raceDate}"></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].createdDateTime}"></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].trackName}"></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].driverName}"></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].driverLapTime}"></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].lapNumber}"></td>
+                        <td><input th:field="*{raceEvents[__${itemStat.index}__].raceTotalLaps}"></td>
+                    </tr>
+
+                    <!-- Message when no data -->
+                    <tr th:if="${#lists.isEmpty(form.raceEvents)}">
+                        <td colspan="13" class="text-center text-muted py-4">
+                            No races found
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </fieldset>
+        </form>
+    </div>
+
+
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>
