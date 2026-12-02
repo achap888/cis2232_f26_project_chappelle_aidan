@@ -1,9 +1,9 @@
 package ca.hccis.race.controllers;
 
-import ca.hccis.race.jpa.entity.SkillsAssessmentSquashTechnical;
+import ca.hccis.race.jpa.entity.RaceEvent;
+import ca.hccis.race.repositories.RaceEventRepository;
 import org.springframework.ui.Model;
 import ca.hccis.race.repositories.CodeValueRepository;
-import ca.hccis.race.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.race.util.CisUtility;
 
 import jakarta.servlet.http.HttpSession;
@@ -24,12 +24,12 @@ import java.util.ArrayList;
 public class BaseController {
 
     private final CodeValueRepository _cvr;
-    private final SkillsAssessmentSquashTechnicalRepository _sastr;
+    private final RaceEventRepository _rer;
 
     @Autowired
-    public BaseController(SkillsAssessmentSquashTechnicalRepository sastr, CodeValueRepository cvr) {
-        _sastr = sastr;
+    public BaseController(CodeValueRepository cvr, RaceEventRepository rer) {
         _cvr = cvr;
+        _rer = rer;
     }
 
     /**
@@ -47,9 +47,9 @@ public class BaseController {
         session.setAttribute("currentDate", currentDate);
 
         //BusPassBO.setBusPassTypes(_cvr, session);
-        ArrayList<SkillsAssessmentSquashTechnical> assessments = new ArrayList();
-        _sastr.findAll().forEach(assessments::add);
-        assessments.sort((a, b) -> a.getTechnicalScore().compareTo(b.getTechnicalScore()));
+        ArrayList<RaceEvent> assessments = new ArrayList();
+        _rer.findAll().forEach(assessments::add);
+        assessments.sort((a, b) -> a.getRaceTotalLaps().compareTo(b.getRaceTotalLaps()));
         model.addAttribute("assessments", assessments);
 
         return "index";

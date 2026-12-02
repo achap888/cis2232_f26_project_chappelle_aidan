@@ -1,5 +1,7 @@
 package ca.hccis.race.entity;
 
+import ca.hccis.race.jpa.entity.RaceEvent;
+
 import java.util.ArrayList;
 // TODO 2 DONE - Create the input view allowing the user to provide the required data for the report
 // TODO 4 DONE - Create the view to display the report results to the user. Can use the input view to also show the output results

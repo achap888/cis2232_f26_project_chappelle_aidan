@@ -1,26 +1,18 @@
 package ca.hccis.race.entity;
 
-import ca.hccis.race.entity.RaceEvent;
+import ca.hccis.race.jpa.entity.RaceEvent;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SquashMatchDto {
+public class RaceEventDto {
     private List<RaceEvent> raceEvents;
 
     // default and parameterized constructor
 
 
-    public SquashMatchDto() {
+    public RaceEventDto() {
         raceEvents = new ArrayList<RaceEvent>();
-    }
-
-    public SquashMatchDto(List<RaceEvent> raceEvents) {
-        this.raceEvents = raceEvents;
-    }
-
-    public void addSquashMatch(RaceEvent raceEvent) {
-        this.raceEvents.add(raceEvent);
     }
 
     public List<RaceEvent> getSquashMatches() {

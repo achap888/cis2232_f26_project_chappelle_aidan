@@ -1,7 +1,6 @@
 package ca.hccis.race.controllers;
 
 import ca.hccis.race.bo.ReportBO;
-import ca.hccis.race.entity.RaceEvent;
 import ca.hccis.race.bo.RaceEventBO;
 import ca.hccis.race.entity.ReportInput;
 import org.slf4j.Logger;

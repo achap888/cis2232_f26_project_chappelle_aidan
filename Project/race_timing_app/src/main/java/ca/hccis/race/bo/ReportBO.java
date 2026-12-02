@@ -2,7 +2,7 @@ package ca.hccis.race.bo;
 
 import ca.hccis.race.entity.ReportInput;
 import ca.hccis.race.entity.RaceEventTimesSummary;
-import ca.hccis.race.entity.RaceEvent;
+import ca.hccis.race.jpa.entity.RaceEvent;
 
 import java.util.ArrayList;
 

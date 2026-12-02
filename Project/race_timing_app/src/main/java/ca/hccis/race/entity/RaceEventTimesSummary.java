@@ -1,5 +1,7 @@
 package ca.hccis.race.entity;
 
+import ca.hccis.race.jpa.entity.RaceEvent;
+
 /**
  * Class that holds the values for calculation of the data in our report
  *

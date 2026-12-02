@@ -1,18 +1,11 @@
 package ca.hccis.race.controllers;
 
-import ca.hccis.race.bo.SkillsAssessmentSquashTechnicalBO;
-import ca.hccis.race.bo.SkillsAssessmentSquashTechnicalValidationBO;
-import ca.hccis.race.bo.RaceEventBO;
-import ca.hccis.race.entity.SkillsAssessmentSquashTechnicalDto;
-import ca.hccis.race.entity.SquashMatchDto;
-import ca.hccis.race.jpa.entity.SkillsAssessmentSquashTechnical;
-import ca.hccis.race.entity.RaceEvent;
-import ca.hccis.race.repositories.SquashMatchRepository;
-import ca.hccis.race.util.CisUtility;
+import ca.hccis.race.entity.RaceEventDto;
+import ca.hccis.race.jpa.entity.RaceEvent;
+import ca.hccis.race.repositories.RaceEventRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,18 +31,18 @@ import java.util.Optional;
  */
 @Controller
 @RequestMapping("/raceevent")
-public class SquashMatchController {
+public class RaceEventController {
 
-    private final SquashMatchRepository _smr;
+    private final RaceEventRepository _smr;
 
     @Autowired
-    public SquashMatchController(SquashMatchRepository smr) {
+    public RaceEventController(RaceEventRepository smr) {
         _smr = smr;
     }
 
     @Autowired
     private MessageSource messageSource;
-    private static final Logger logger = LoggerFactory.getLogger(SquashMatchController.class);
+    private static final Logger logger = LoggerFactory.getLogger(RaceEventController.class);
 
     @RequestMapping("")
     public String home(Model model) {
@@ -163,7 +156,7 @@ public class SquashMatchController {
 
     @RequestMapping("/list/edit")
     public String showCreateForm(Model model) {
-        SquashMatchDto raceEventForm = new SquashMatchDto();
+        RaceEventDto raceEventForm = new RaceEventDto();
 
         Iterable<RaceEvent> raceEvents = _smr.findAll();
         ArrayList<RaceEvent> tempList = new ArrayList<>();
@@ -176,7 +169,7 @@ public class SquashMatchController {
     }
 
     @RequestMapping("/list/edit/submit")
-    public String listEditSubmit(@ModelAttribute SquashMatchDto form, Model model) {
+    public String listEditSubmit(@ModelAttribute RaceEventDto form, Model model) {
 
         //TODO calculate winners before saving
 
@@ -186,7 +179,7 @@ public class SquashMatchController {
 
         _smr.saveAll(form.getSquashMatches());
 
-        SquashMatchDto raceEventForm = new SquashMatchDto();
+        RaceEventDto raceEventForm = new RaceEventDto();
 
         Iterable<RaceEvent> raceEvents = _smr.findAll();
         ArrayList<RaceEvent> tempList = new ArrayList<>();

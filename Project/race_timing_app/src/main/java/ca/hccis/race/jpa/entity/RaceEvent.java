@@ -1,4 +1,4 @@
-package ca.hccis.race.entity;
+package ca.hccis.race.jpa.entity;
 
 import ca.hccis.race.util.CisUtility;
 import jakarta.persistence.*;

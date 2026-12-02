@@ -1,6 +1,6 @@
 package ca.hccis.race.bo;
 
-import ca.hccis.race.entity.RaceEvent;
+import ca.hccis.race.jpa.entity.RaceEvent;
 import ca.hccis.race.dao.RaceEventDAO;
 import ca.hccis.race.util.CisUtilityFile;
 

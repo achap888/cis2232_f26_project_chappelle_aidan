@@ -1,6 +1,6 @@
 package ca.hccis.race.dao;
 
-import ca.hccis.race.entity.RaceEvent;
+import ca.hccis.race.jpa.entity.RaceEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -96,7 +96,7 @@ public class RaceEventDAO {
      * @author BJM
      */
     public ArrayList<RaceEvent> selectAllByTrackName(String name) {
-        ArrayList<RaceEvent> squashMatches = null;
+        ArrayList<RaceEvent> raceEvents = null;
         Statement stmt = null;
 
         //******************************************************************
@@ -118,7 +118,7 @@ public class RaceEventDAO {
             //******************************************************************
             //Loop through the result set using the next method.
             //******************************************************************
-            squashMatches = loadList(rs);
+            raceEvents = loadList(rs);
 
         } catch (SQLException e) {
 
@@ -132,7 +132,7 @@ public class RaceEventDAO {
                 System.out.println("There was an error closing");
             }
         }
-        return squashMatches;
+        return raceEvents;
     }
 
     public ArrayList<RaceEvent> loadList(ResultSet rs) throws SQLException {
