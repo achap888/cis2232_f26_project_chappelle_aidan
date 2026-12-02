@@ -77,20 +77,18 @@ public class ReportController {
      */
     @RequestMapping("/race/times/submit")
     public String reportPlayerScoreSubmit(Model model, @ModelAttribute("reportInput") ReportInput reportInput) {
-
         System.out.println("Name from input form: " + reportInput.getName());
 
         ReportBO.processPlayerScoreReport(reportInput);
-
         //Add a message in case the report does not contain any data
-        if (reportInput.getRaceEvents() != null && reportInput.getRaceEvents().isEmpty()) {
-            model.addAttribute("message", "No matches found for that name");
-            System.out.println("BJM - no data found");
+        if (reportInput.getRaceEventTimesSummaries() != null && reportInput.getRaceEventTimesSummaries().isEmpty()) {
+            model.addAttribute("message", "No races found for that info");
+            System.out.println("No data found");
+        } else {
+            //Put object in model so it can be used on the view (html)
+            model.addAttribute("reportInput", reportInput);
+            model.addAttribute("raceEventTimesSummaries", reportInput.getRaceEventTimesSummaries());
         }
-
-        //Put object in model so it can be used on the view (html)
-        model.addAttribute("reportInput", reportInput);
-        model.addAttribute("squashMatchScoreSummaries", reportInput.getRaceEventTimesSummaries());
 
         return "report/reportRaceTimes"; //Send user to another view.
     }

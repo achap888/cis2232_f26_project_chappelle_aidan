@@ -14,8 +14,8 @@ public class ReportInput {
     private String name;
     private String startDate;
 
-    private ArrayList<RaceEventTimesSummary> squashMatchScoreSummaries;
-    private ArrayList<RaceEvent> squashMatches;
+    private ArrayList<RaceEventTimesSummary> raceEventTimesSummaries;
+    private ArrayList<RaceEvent> raceEvents;
 
     public String getName() {
         return name;
@@ -34,18 +34,18 @@ public class ReportInput {
     }
 
     public ArrayList<RaceEventTimesSummary> getRaceEventTimesSummaries() {
-        return squashMatchScoreSummaries;
+        return raceEventTimesSummaries;
     }
 
-    public void setRaceEventTimesSummaries(ArrayList<RaceEventTimesSummary> squashMatchScoreSummaries) {
-        this.squashMatchScoreSummaries = squashMatchScoreSummaries;
+    public void setRaceEventTimesSummaries(ArrayList<RaceEventTimesSummary> raceEventTimesSummaries) {
+        this.raceEventTimesSummaries = raceEventTimesSummaries;
     }
 
     public ArrayList<RaceEvent> getRaceEvents() {
-        return squashMatches;
+        return raceEvents;
     }
 
-    public void setRaceEvents(ArrayList<RaceEvent> squashMatches) {
-        this.squashMatches = squashMatches;
+    public void setRaceEvents(ArrayList<RaceEvent> raceEvents) {
+        this.raceEvents = raceEvents;
     }
 }

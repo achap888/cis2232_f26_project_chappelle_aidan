@@ -56,7 +56,7 @@ label {
     </div>
 
     <script th:inline="javascript">
-        const matchData = [[${squashMatchScoreSummaries}]];
+        const matchData = [[${raceEventTimesSummaries}]];
         console.log('Match Data:', matchData);
 
         const opponentNames = matchData.map(item => item.opponentPlayerName);
