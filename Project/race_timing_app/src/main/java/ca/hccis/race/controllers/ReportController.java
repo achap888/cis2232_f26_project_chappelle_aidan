@@ -47,53 +47,6 @@ public class ReportController {
     }
 
     /**
-     * Method to send user to the player name report.
-     *
-     * @param model
-     * @return view for list
-     * @author BJM
-     * @since 2025-10-06
-     */
-    @RequestMapping("/player/name")
-    public String reportPlayerName(Model model) {
-        logger.info("Running the reports controller player score method");
-        model.addAttribute("reportInput", new ReportInput());
-        return "report/reportPlayerName";
-    }
-
-
-    /**
-     * Process the report - name
-     *
-     * @param model
-     * @param reportInput Object containing inputs for the report
-     * @return view to show report
-     * @author BJM
-     * @since 2025-10-06
-     */
-    @RequestMapping("/player/name/submit")
-    public String reportPlayerNameSubmit(Model model, @ModelAttribute("reportInput") ReportInput reportInput) {
-
-        System.out.println("Name from input form:" + reportInput.getName());
-
-        //Get all the applicable race matches from the database
-        RaceEventBO raceEventBO = new RaceEventBO();
-        ArrayList<RaceEvent> theList = raceEventBO.processSelectAllByName(reportInput.getName());
-        reportInput.setRaceEvents(theList);
-
-        //Add a message in case the report does not contain any data
-        if (theList != null && theList.isEmpty()) {
-            model.addAttribute("message", "No matches found for that name");
-            System.out.println("BJM - no data found");
-        }
-
-        //Put object in model so it can be used on the view (html)
-        model.addAttribute("reportInput", reportInput);
-
-        return "report/reportPlayerName"; //Send user to another view.
-    }
-
-    /**
      * Method to send user to the player score report.
      *
      * @param model

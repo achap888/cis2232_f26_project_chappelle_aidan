@@ -12,6 +12,7 @@ import ca.hccis.race.util.CisUtility;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -97,7 +98,6 @@ public class SquashMatchController {
         return "raceevent/add";
     }
 
-
     /**
      * Submit method that processes add and edit and any form submission
      *
@@ -118,6 +118,28 @@ public class SquashMatchController {
 //        if (validationErrors.size() > 0) {
 //            valid = false;
 //        }
+
+        // Sprint 3 validation requiring driver and track names to not be null
+        if (raceEvent.getDriverName() == null || raceEvent.getDriverName().isEmpty()) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Driver name is required."));
+        }
+        if (raceEvent.getTrackName() == null || raceEvent.getTrackName().isEmpty()) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Track name is required."));
+        }
+        if (raceEvent.getRaceDate() == null || raceEvent.getRaceDate().isEmpty()) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Race date is required."));
+        }
+        if (raceEvent.getLapNumber() == null || raceEvent.getLapNumber() < 1) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Lap number must be greater than zero."));
+        }
+        if (raceEvent.getRaceTotalLaps() == null || raceEvent.getRaceTotalLaps() < 1) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Race must have at least one lap."));
+        }
 
         if (!valid || bindingResult.hasErrors()) {
             System.out.println("--------------------------------------------");
