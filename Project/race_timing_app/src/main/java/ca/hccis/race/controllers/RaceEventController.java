@@ -1,5 +1,7 @@
 package ca.hccis.race.controllers;
 
+import ca.hccis.race.bo.RaceEventBO;
+//import ca.hccis.race.bo.RaceEventValidationBO;
 import ca.hccis.race.entity.RaceEventDto;
 import ca.hccis.race.jpa.entity.RaceEvent;
 import ca.hccis.race.repositories.RaceEventRepository;
@@ -33,11 +35,11 @@ import java.util.Optional;
 @RequestMapping("/raceevent")
 public class RaceEventController {
 
-    private final RaceEventRepository _smr;
+    private final RaceEventRepository _rer;
 
     @Autowired
-    public RaceEventController(RaceEventRepository smr) {
-        _smr = smr;
+    public RaceEventController(RaceEventRepository rer) {
+        _rer = rer;
     }
 
     @Autowired
@@ -46,7 +48,7 @@ public class RaceEventController {
 
     @RequestMapping("")
     public String home(Model model) {
-        Iterable<RaceEvent> raceEvents = _smr.findAll();
+        Iterable<RaceEvent> raceEvents = _rer.findAll();
         model.addAttribute("raceEvents",raceEvents);
         return "raceevent/list";
     }
@@ -61,15 +63,15 @@ public class RaceEventController {
     @RequestMapping("/edit/{id}")
     public String edit(@PathVariable int id, Model model, HttpSession session) {
 
-        Optional raceEvent = _smr.findById(id);
+        Optional raceEvent = _rer.findById(id);
         if (raceEvent.isPresent()) {
             model.addAttribute("raceEvent", raceEvent.get());
             return "raceevent/add";
         }
 
         //todo How can we best communcicate this to the view.
-        model.addAttribute("messageError", "Could not load the matches");
-        Iterable<RaceEvent> raceEvents = _smr.findAll();
+        model.addAttribute("messageError", "Could not load the races");
+        Iterable<RaceEvent> raceEvents = _rer.findAll();
         model.addAttribute("raceEvents", raceEvents);
         model.addAttribute("raceEvent", new RaceEvent());
         return "raceevent/list";
@@ -103,7 +105,7 @@ public class RaceEventController {
      * @since 20251201
      */
     @RequestMapping("/submit")
-    public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("raceEvent") RaceEvent raceEvent, BindingResult bindingResult) {
+    public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("raceEvent") RaceEvent raceEvent, RaceEventBO raceEventBO, BindingResult bindingResult) {
         boolean valid = true;
 
         //Sprint 5 business validation
@@ -112,7 +114,7 @@ public class RaceEventController {
 //            valid = false;
 //        }
 
-        // Sprint 3 validation requiring driver and track names to not be null
+        // Sprint 3 validation requiring fields to not be null
         if (raceEvent.getDriverName() == null || raceEvent.getDriverName().isEmpty()) {
             valid = false;
             bindingResult.addError(new ObjectError("raceEvent", "Driver name is required."));
@@ -134,6 +136,32 @@ public class RaceEventController {
             bindingResult.addError(new ObjectError("raceEvent", "Race must have at least one lap."));
         }
 
+        // Sprint 5 business validation
+        // TODO 12 DONE - Move S5 validation to a new validation BO
+        /*
+        RaceEventValidationBO raceEventValidationBO = new RaceEventValidationBO();
+        // If there are more laps than the race accounts for
+        if (raceEventValidationBO.validateLapNumberLessThanOrEqualToRaceTotalLaps(raceEvent)) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Current lap number must not be more than total given number of laps."));
+        }
+        // Parse created date/time as integer, substring to date only, strip hyphens.
+        // Parse race date as integer, strip hyphens.
+        // If existing race "took place" in the future
+        if (raceEventValidationBO.validateRaceDateLessThanOrEqualToCreatedDate(raceEvent)) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Existing race cannot have a date that occurs in the future."));
+        }
+        // If, for example, entered "lap 2" when lap 1 does not exist
+        if (raceEventValidationBO.validateLapNumberGreaterThanPrevLaps(raceEvent)) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Current lap number must not be higher than existing lap numbers."));
+        }
+        if (raceEventValidationBO.validateLapNumberDoesNotExist(raceEvent)) {
+            valid = false;
+            bindingResult.addError(new ObjectError("raceEvent", "Current lap number must not already exist."));
+        }
+*/
         if (!valid || bindingResult.hasErrors()) {
             System.out.println("--------------------------------------------");
             System.out.println("Validation error - BJM");
@@ -147,10 +175,11 @@ public class RaceEventController {
             return "raceevent/add";
         }
 
+        // TODO 13 DONE - Figure out assessment calculation
         //BJM 20261105 detemine the winner
-//        raceEvent.setWinnerName(RaceEventBO.determineWinner(raceEvent));
+        raceEvent.setLeaderboardPosition(raceEventBO.determineLeaderboard(raceEvent));
 
-        _smr.save(raceEvent);
+        _rer.save(raceEvent);
         return "redirect:/raceevent";
     }
 
@@ -158,7 +187,7 @@ public class RaceEventController {
     public String showCreateForm(Model model) {
         RaceEventDto raceEventForm = new RaceEventDto();
 
-        Iterable<RaceEvent> raceEvents = _smr.findAll();
+        Iterable<RaceEvent> raceEvents = _rer.findAll();
         ArrayList<RaceEvent> tempList = new ArrayList<>();
         for (RaceEvent current : raceEvents) {
             tempList.add(current);
@@ -173,15 +202,15 @@ public class RaceEventController {
 
         //TODO calculate winners before saving
 
-        for(RaceEvent current: form.getSquashMatches()){
+        for(RaceEvent current: form.getRaceEvents()){
 //            current.setWinnerName(RaceEventBO.determineWinner(current));
         }
 
-        _smr.saveAll(form.getSquashMatches());
+        _rer.saveAll(form.getRaceEvents());
 
         RaceEventDto raceEventForm = new RaceEventDto();
 
-        Iterable<RaceEvent> raceEvents = _smr.findAll();
+        Iterable<RaceEvent> raceEvents = _rer.findAll();
         ArrayList<RaceEvent> tempList = new ArrayList<>();
         for (RaceEvent current : raceEvents) {
             tempList.add(current);
@@ -204,13 +233,13 @@ public class RaceEventController {
     @RequestMapping("/delete/{id}")
     public String delete(@PathVariable int id, Model model) {
 
-        _smr.deleteById(id);
+        _rer.deleteById(id);
 
         //todo How can we best communcicate this to the view.
-        model.addAttribute("messageSuccess", "Deleted squash match");
+        model.addAttribute("messageSuccess", "Deleted race");
 
         //reload the list
-        Iterable<RaceEvent> raceEvents = _smr.findAll();
+        Iterable<RaceEvent> raceEvents = _rer.findAll();
         model.addAttribute("raceEvents", raceEvents);
         model.addAttribute("raceEvent", new RaceEvent());
         return "raceevent/list";

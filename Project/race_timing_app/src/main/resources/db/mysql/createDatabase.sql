@@ -21,6 +21,7 @@ driverName          VARCHAR(100)     NOT NULL,
 driverLapTime       DOUBLE UNSIGNED  NOT NULL DEFAULT 0.0,
 lapNumber           TINYINT UNSIGNED NOT NULL DEFAULT 0,
 raceTotalLaps       TINYINT UNSIGNED NOT NULL DEFAULT 0,
+leaderboardPosition      TINYINT UNSIGNED,
 PRIMARY KEY (id)
 );
 

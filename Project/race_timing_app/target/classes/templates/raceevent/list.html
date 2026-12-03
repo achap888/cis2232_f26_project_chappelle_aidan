@@ -43,9 +43,9 @@
                 <th>Track Name</th>
                 <th>Driver Name</th>
                 <th>Driver Lap Time</th>
-
                 <th>Lap Number</th>
                 <th>Race Total Laps</th>
+                <th>Leaderboard Position</th>
             </tr>
             </thead>
 
@@ -58,11 +58,10 @@
                 <td th:text="${current.createdDateTime}"></td>
                 <td th:text="${current.trackName}"></td>
                 <td th:text="${current.driverName}"></td>
-
                 <td th:text="${current.driverLapTime}"></td>
                 <td th:text="${current.lapNumber}"></td>
-
                 <td th:text="${current.raceTotalLaps}"></td>
+                <td th:text="${current.leaderboardPosition}"></td>
 
                 <td class="text-center">
                     <div class="btn-group" role="group">

@@ -66,6 +66,9 @@ public class RaceEvent {
     @Column(name = "raceTotalLaps", nullable = false)
     private Integer raceTotalLaps;
 
+    @Column(name = "leaderboardPosition")
+    private Integer leaderboardPosition;
+
     public Integer getId() {
         return id;
     }
@@ -130,4 +133,11 @@ public class RaceEvent {
         this.raceTotalLaps = raceTotalLaps;
     }
 
+    public Integer getLeaderboardPosition() {
+        return leaderboardPosition;
+    }
+
+    public void setLeaderboardPosition(Integer leaderboardPosition) {
+        this.leaderboardPosition = leaderboardPosition;
+    }
 }

@@ -15,7 +15,7 @@ public class RaceEventDto {
         raceEvents = new ArrayList<RaceEvent>();
     }
 
-    public List<RaceEvent> getSquashMatches() {
+    public List<RaceEvent> getRaceEvents() {
         return raceEvents;
     }
 

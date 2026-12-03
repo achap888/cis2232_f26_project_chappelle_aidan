@@ -28,6 +28,7 @@ Main Color:  Brescian Blue
 | driverLapTime | double | Lap time per driver in the race |
 | lapNumber | int | Lap that a particular time was recorded in |
 | raceTotalLaps | int | How many laps the race will run |
+| leaderboardPosition | int | The position that the driver is in |
 
 ## Calculation
 

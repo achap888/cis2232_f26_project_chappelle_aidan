@@ -10,7 +10,7 @@
 <body>
 <nav th:replace="fragments/navHeader :: navbar"></nav>
 <div class="container my-4">
-    <h2 class="mb-3 text-center title">Squash Match List for Edit</h2>
+    <h2 class="mb-3 text-center title">Race Event List for Edit</h2>
     <h2 class="mb-3 text-center error" th:if="${not #strings.isEmpty(messageError)}" th:text="${messageError}">Message
         from controller</h2>
     <h2 class="mb-3 text-center success" th:if="${not #strings.isEmpty(messageSuccess)}" th:text="${messageSuccess}">
