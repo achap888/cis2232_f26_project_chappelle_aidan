@@ -5,7 +5,6 @@
  * @since 2026-12-03
  */
 
-/*
 package ca.hccis.race.bo;
 
 import ca.hccis.race.dao.RaceEventDAO;
@@ -57,4 +56,3 @@ public class RaceEventValidationBO {
         return Integer.parseInt(raceEvent.getRaceDate().replace("-", "")) > Integer.parseInt(raceEvent.getCreatedDateTime().toString().substring(0, 10).replace("-", ""));
     }
 }
-*/
