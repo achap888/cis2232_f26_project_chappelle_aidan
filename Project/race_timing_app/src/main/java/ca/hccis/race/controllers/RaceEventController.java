@@ -2,7 +2,6 @@ package ca.hccis.race.controllers;
 
 import ca.hccis.race.bo.RaceEventBO;
 //import ca.hccis.race.bo.RaceEventValidationBO;
-import ca.hccis.race.bo.RaceEventValidationBO;
 import ca.hccis.race.entity.RaceEventDto;
 import ca.hccis.race.jpa.entity.RaceEvent;
 import ca.hccis.race.repositories.RaceEventRepository;
@@ -139,6 +138,7 @@ public class RaceEventController {
 
         // Sprint 5 business validation
         // TODO 12 DONE - Move S5 validation to a new validation BO
+        /*
         RaceEventValidationBO raceEventValidationBO = new RaceEventValidationBO();
         // If there are more laps than the race accounts for
         if (raceEventValidationBO.validateLapNumberLessThanOrEqualToRaceTotalLaps(raceEvent)) {
@@ -161,7 +161,7 @@ public class RaceEventController {
             valid = false;
             bindingResult.addError(new ObjectError("raceEvent", "Current lap number must not already exist."));
         }
-
+*/
         if (!valid || bindingResult.hasErrors()) {
             System.out.println("--------------------------------------------");
             System.out.println("Validation error - BJM");
