@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e0627d87-3418-499c-bdb1-9860606eae76" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/bo/RaceEventBO.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/bo/RaceEventBO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/controllers/PirateController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/entity/Translate.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/jpa/entity/RaceEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/jpa/entity/RaceEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/repositories/RaceEventRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/repositories/RaceEventRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/rest/TestSecureRestController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/security/SecurityHelper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/security/SecurityHelper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/util/CisUtilityNetwork.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/java/ca/hccis/race/util/CisUtilityNetwork.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/resources/templates/fragments/navHeader.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/resources/templates/fragments/navHeader.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/src/main/resources/templates/other/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/src/main/resources/templates/other/about.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/target/classes/templates/fragments/navHeader.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/target/classes/templates/fragments/navHeader.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../race_timing_app/target/classes/templates/other/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../race_timing_app/target/classes/templates/other/about.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;achap888&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/achap888/cis2232_f26_project_chappelle_aidan.git&quot;,
+    &quot;accountId&quot;: &quot;342e3e25-23b6-4423-a39a-12bbbf741f04&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.1680229825194866E-287" />
+      <entry key="S2" value="2.5408704720899155E-72" />
+      <entry key="S5" value="2.3014047784906348E-29" />
+      <entry key="S10" value="4.797295882568256E-15" />
+      <entry key="S30" value="1.686548658292317E-5" />
+      <entry key="S60" value="0.004109625424955501" />
+      <entry key="M2" value="0.07030417781390032" />
+      <entry key="M5" value="1.1454568163306567" />
+      <entry key="M10" value="4.924718944036611" />
+      <entry key="M15" value="8.349165844295438" />
+      <entry key="M30" value="14.362675311810795" />
+      <entry key="H1" value="18.92398818558959" />
+      <entry key="H2" value="21.744007416500015" />
+      <entry key="H4" value="23.313443532038267" />
+      <entry key="D1" value="24.710403842798023" />
+      <entry key="W1" value="24.95841586859301" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0000000082098328" />
+      <entry key="MS500" value="1.0241472046764997" />
+      <entry key="S2" value="1.394200087028139" />
+      <entry key="S5" value="1.689107039345553" />
+      <entry key="S10" value="1.8301247131278782" />
+      <entry key="S30" value="1.9399066357536816" />
+      <entry key="S60" value="1.9874039452284993" />
+      <entry key="M2" value="2.299160848779777" />
+      <entry key="M5" value="4.483915874888781" />
+      <entry key="M10" value="8.25592947410112" />
+      <entry key="M15" value="10.941000484540643" />
+      <entry key="M30" value="15.162906660205794" />
+      <entry key="H1" value="18.16005466051795" />
+      <entry key="H2" value="19.95961239647728" />
+      <entry key="H4" value="20.947566042210642" />
+      <entry key="D1" value="21.819921954819517" />
+      <entry key="W1" value="21.97415750708846" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="6.819379530064011E-5" />
+      <entry key="MS500" value="0.14983033427971915" />
+      <entry key="S2" value="0.8534691679567264" />
+      <entry key="S5" value="1.3852262723939552" />
+      <entry key="S10" value="1.6567283259339618" />
+      <entry key="S30" value="1.8764551141893926" />
+      <entry key="S60" value="1.9585565619751528" />
+      <entry key="M2" value="2.34933954641556" />
+      <entry key="M5" value="5.61178177636159" />
+      <entry key="M10" value="13.162812735908247" />
+      <entry key="M15" value="19.27369187062577" />
+      <entry key="M30" value="29.513608651560574" />
+      <entry key="H1" value="37.07669948779873" />
+      <entry key="H2" value="41.699536665627384" />
+      <entry key="H4" value="44.25885451660602" />
+      <entry key="D1" value="46.52994987401781" />
+      <entry key="W1" value="46.93251924870758" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N0wwhlF4mCF3iudXEBL2LRRS1E" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Controller.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "E:/Holland College/Computer Information Systems/Term 3 (Fall 2026)/CIS-2232 Adv OOP/Projects/GitHub/cis2232_f26_project_chappelle_aidan/Project/clients_that_use_web_services/console_app_rest",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e0627d87-3418-499c-bdb1-9860606eae76" name="Changes" comment="" />
+      <created>1796397534695</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796397534695</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

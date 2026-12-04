@@ -41,8 +41,10 @@ public class RaceEventBO {
         return raceEventDAO.selectAllTracks();
     }
 
+    // TODO 15 - Maybe add logic for handling unfinished races / without the full number of laps
+
     // TODO 14 DONE - Assessment calculation
-    public int determineLeaderboard(RaceEvent raceEvent) {
+    public static int determineLeaderboard(RaceEvent raceEvent) {
         RaceEventDAO raceEventDAO = new RaceEventDAO();
 
         // For each row in the table that matches the given track name

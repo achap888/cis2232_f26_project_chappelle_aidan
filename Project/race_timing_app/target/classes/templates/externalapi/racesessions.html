@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Race Sessions</title>
+</head>
+<body>
+<style scoped="scoped">input:not(.hidden) {
+    display: inline-block;
+    float: right
+}
+
+.cd {
+    color: #F00 !important;
+    font-weight: bold;
+    margin-bottom: -48px
+}
+
+label {
+    margin-right: 8px
+}</style>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container has-text-centered">
+    <h2 class="title is-2">Enter race session details</h2>
+    <form th:action="@{/racesessions/submit}" method="post" class="wbb"
+          style="display:inline-block;text-align:left!important">
+        <label>Session Type </label>
+        <input type="text" th:field="${externalApiEntity.sessionType}">
+        <br><br>
+        <label>Date Start </label>
+        <input type="text" th:field="${externalApiEntity.dateStart}">
+        <br><br>
+        <label>Date End </label>
+        <input type="text" th:field="${externalApiEntity.dateEnd}">
+        <br><br>
+        <label>Circuit Short Name </label>
+        <input type="text" th:field="${externalApiEntity.circuitShortName}">
+        <br><br>
+        <label>Country Name </label>
+        <input type="text" th:field="${externalApiEntity.countryName}">
+        <br><br>
+        <label>Location </label>
+        <input type="text" th:field="${externalApiEntity.location}">
+        <br><br>
+        <label>Year </label>
+        <input type="text" th:field="${externalApiEntity.year}">
+        <br><br>
+
+        <button style="display:block;margin-top:24px!important" class="centered">Submit</button>
+    </form>
+    <br>
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

@@ -16,7 +16,8 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
-
+    // TODO 19 - Use oauth to secure a rest service * See topic in api document for details
+    // TODO 20 DONE - Postman used to test the REST api
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http

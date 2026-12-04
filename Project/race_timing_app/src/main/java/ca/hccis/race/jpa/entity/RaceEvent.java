@@ -2,6 +2,7 @@ package ca.hccis.race.jpa.entity;
 
 import ca.hccis.race.util.CisUtility;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.ColumnDefault;
@@ -42,13 +43,16 @@ public class RaceEvent {
     @Column(name = "createdDateTime", nullable = false, length = 19)
     private String createdDateTime;
 
-    @Size(max = 100)
     @NotNull
     @Column(name = "trackName", nullable = false, length = 100)
+    @Size(max = 30, message = "Track name must not exceed 100 characters.")
+    @NotBlank(message = "Track name is required.")
     private String trackName;
 
     @NotNull
     @Column(name = "driverName", nullable = false, length = 100)
+    @Size(max = 30, message = "Driver name must not exceed 100 characters.")
+    @NotBlank(message = "Driver name is required.")
     private String driverName;
 
     @NotNull
