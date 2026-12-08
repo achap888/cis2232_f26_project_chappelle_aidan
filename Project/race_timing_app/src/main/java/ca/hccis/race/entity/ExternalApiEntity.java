@@ -1,11 +1,15 @@
 package ca.hccis.race.entity;
 
+import java.util.List;
+
 /**
  * Entity class to hold the attributes of the external api call.
  * @author bjmaclean
  * @since 20261120
  */
 public class ExternalApiEntity {
+
+    // Our main attributes
     private String input;
     private String sessionType;
     private String dateStart;
@@ -14,7 +18,9 @@ public class ExternalApiEntity {
     private String countryName;
     private String location;
     private String year;
-    private String output;
+
+    // Output
+    private List<ExternalApiEntity> output;
 
     public String getInput() {
         return input;
@@ -80,11 +86,11 @@ public class ExternalApiEntity {
         this.year = year;
     }
 
-    public String getOutput() {
+    public List<ExternalApiEntity> getOutput() {
         return output;
     }
 
-    public void setOutput(String output) {
+    public void setOutput(List<ExternalApiEntity> output) {
         this.output = output;
     }
 }

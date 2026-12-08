@@ -1,6 +1,7 @@
 package ca.hccis.race.controllers;
 
 import ca.hccis.race.entity.ExternalApiEntity;
+import ca.hccis.race.jpa.entity.RaceEvent;
 import ca.hccis.race.util.CisUtilityNetwork;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -16,6 +17,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 /**
@@ -25,7 +27,7 @@ import java.util.ResourceBundle;
  * @since 20261120
  */
 @Controller
-@RequestMapping("/racesessions")
+@RequestMapping("/externalapi/racesessions")
 public class ExternalApiController {
 
     private static final Logger logger = LoggerFactory.getLogger(ExternalApiController.class);
@@ -61,7 +63,7 @@ public class ExternalApiController {
      * @since 20261120
      */
     @RequestMapping("/submit")
-    public String submitExternalApiCall(Model model, @ModelAttribute("translate") ExternalApiEntity externalApiEntity) {
+    public String submitExternalApiCall(Model model, @ModelAttribute("racesessions") ExternalApiEntity externalApiEntity) {
 
         //BJM 20241104 Connect to the network to get some json
 
@@ -140,29 +142,78 @@ public class ExternalApiController {
 
         //todo store in properties
         final String api = "https://api.openf1.org/v1/sessions?"+textToSend;
+        // String that stores the data that the API sent us
         String result = CisUtilityNetwork.connectToApi(api, key);
-        System.out.println("Network:"+result);
-
+        // Array created from the json in that result string
         JSONArray jsonArray = new JSONArray(result);
-        for (int i = 0; i < jsonArray.length(); i++) {
-            /*
-            :\"Practice 1\",\"year\":2027,\"meeting_key\":1333,\"date_end\":\"2027-12-10T08:00:00+00:00\",\"country_code\":\"UAE\",\"date_start\":\"2027-12-10T07:00:00+00:00\",\"country_key\":21,\"circuit_short_name\":\"Yas Marina Circuit\",\"session_key\":92713331,\"country_name\":\"United Arab Emirates\",\"circuit_key\":70,\"location\":\"Yas Marina\",\"session_type\":\"Practice\",\"gmt_offset\":\"05:00:00\",\"is_cancelled\":false}"
-             */
-            JSONObject jsonObject = new JSONObject(jsonArray.get(i).toString());
-            jsonObject.getString("circuit_short_name");
-            JSONObject innerJsonObject = jsonObject;
-            String textReturned = innerJsonObject.getString("circuit_short_name");
+        // List for storing each row of our results
+        List<ExternalApiEntity> externalApiEntities = new ArrayList<>();
 
-            System.out.println(textReturned);
-            externalApiEntity.setOutput(""+textReturned);
+        // Part of some processing to make sure we don't check historic
+        // weather for a future date and try to use resulting null data
+
+        // For each item in our results array
+        for (int i = 0; i < jsonArray.length(); i++) {
+
+            // Create a new JSONObject of the current item in the array
+            JSONObject jsonObject = new JSONObject(jsonArray.get(i).toString());
+
+            jsonObject.getString("date_start").substring(0,10);
+
+            // Print the current item in our arrays, for session and for weather
+            System.out.println(jsonObject);
+
+            // New instance of our entity class for holding retrieved values
+            ExternalApiEntity e = new ExternalApiEntity();
+
+            // Main attributes
+            e.setSessionType(jsonObject.getString("session_type"));
+            e.setDateStart((jsonObject.getString("date_start")));
+            e.setDateEnd((jsonObject.getString("date_end")));
+            e.setCircuitShortName((jsonObject.getString("circuit_short_name")));
+            e.setCountryName((jsonObject.getString("country_name")));
+            e.setLocation((jsonObject.getString("location")));
+            e.setYear((String.valueOf(jsonObject.getInt("year"))));
+
+            // TODO - implement this in a way that doesn't need to send api for every race
+            // causes HTML error 429 (too many requests) and reading the
+            // entire weather endpoint at once is rather slow
+            /*
+            // Additional API processing to fetch and display session weather at
+            // starting time using the current item's session_key and date_start
+            e.setSessionKey(String.valueOf(jsonObject.getInt("session_key")));
+            try {
+                final String apiExtra = "https://api.openf1.org/v1/weather?session_key="+
+                                        String.valueOf(jsonObject.getInt("session_key"))+"&date="+
+                                        jsonObject.getString("date_start").substring(0,10);
+                // String that stores the data that the API sent us
+                String resultExtra = CisUtilityNetwork.connectToApi(apiExtra, key);
+                // Array created from the json in that result string
+                JSONArray jsonArrayExtra = new JSONArray(resultExtra);
+                // Create a new JSONObject of the current item in the JSONArray
+                JSONObject jsonObjectExtra = new JSONObject(jsonArrayExtra.get(i).toString());
+                // Set our weather values
+                e.setTrackTemperature(String.valueOf(jsonObjectExtra.getInt("track_temperature")));
+                e.setRainfall(String.valueOf(jsonObjectExtra.getInt("rainfall")));
+
+            } catch (Exception oops) {
+                i = jsonArray.length();
+                model.addAttribute("message", "Too many requests. Try narrowing the results.");
+            }
+            */
+
+            // Add current object to list of sessions
+            externalApiEntities.add(e);
         }
 
         assert externalApiEntity != null;
+        // Set entity class to the values of our sessions list
+        externalApiEntity.setOutput(externalApiEntities);
+
         System.out.println(externalApiEntity.getOutput());
 
         //Put object in model so it can be used on the view (html)
         model.addAttribute("externalApiEntity", externalApiEntity);
-        return "raceSessions";
+        return "externalapi/raceSessionsList";
     }
-
 }

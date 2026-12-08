@@ -21,7 +21,7 @@ label {
 <nav th:replace="fragments/navHeader :: navbar"></nav>
 <div class="container has-text-centered">
     <h2 class="title is-2">Enter race session details</h2>
-    <form th:action="@{/racesessions/submit}" method="post" class="wbb"
+    <form th:action="@{/externalapi/racesessions/submit}" method="post" class="wbb"
           style="display:inline-block;text-align:left!important">
         <label>Session Type </label>
         <input type="text" th:field="${externalApiEntity.sessionType}">
