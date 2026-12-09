@@ -1,40 +1,33 @@
-type SkillsAssessmentSquashTechnical {
-  id: Int
-  assessmentDate: String
+type RaceEvent {
+  raceDate: String
   createdDateTime: String
-  athleteName: String
-  assessorName: String
-  forehandDrives: Int
-  backhandDrives: Int
-  forehandVolleyMax: Int
-  forehandVolleySum: Int
-  backhandVolleyMax: Int
-  backhandVolleySum: Int
-  technicalScore: Int
+  trackName: String!
+  driverName: String!
+  driverLapTime: Float
+  lapNumber: Int
+  raceTotalLaps: Int
+  leaderboardPosition: Int
 }
 
-input SkillsAssessmentSquashTechnicalInput {
-  assessmentDate: String
+input RaceEventInput {
+  raceDate: String
   createdDateTime: String
-  athleteName: String!
-  assessorName: String!
-  forehandDrives: Int
-  backhandDrives: Int
-  forehandVolleyMax: Int
-  forehandVolleySum: Int
-  backhandVolleyMax: Int
-  backhandVolleySum: Int
+  trackName: String!
+  driverName: String!
+  driverLapTime: Float
+  lapNumber: Int
+  raceTotalLaps: Int
 }
 
 type Query {
-  assessments: [SkillsAssessmentSquashTechnical!]!
-  assessmentById(id: Int!): SkillsAssessmentSquashTechnical
-  findByAthlete(name: String!): [SkillsAssessmentSquashTechnical!]!
-  findByAssessor(name: String!): [SkillsAssessmentSquashTechnical!]!
+  assessments: [RaceEvent!]!
+  assessmentById(id: Int!): RaceEvent
+  findByTrack(name: String!): [RaceEvent!]!
+  findByDriver(name: String!): [RaceEvent!]!
 }
 
 type Mutation {
-  createAssessment(input: SkillsAssessmentSquashTechnicalInput!): SkillsAssessmentSquashTechnical!
-  updateAssessment(id: Int!, input: SkillsAssessmentSquashTechnicalInput!): SkillsAssessmentSquashTechnical!
+  createAssessment(input: RaceEventInput!): RaceEvent!
+  updateAssessment(id: Int!, input: RaceEventInput!): RaceEvent!
   deleteAssessment(id: Int!): Boolean!
 }

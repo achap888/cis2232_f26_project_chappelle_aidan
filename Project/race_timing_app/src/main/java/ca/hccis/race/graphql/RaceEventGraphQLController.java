@@ -50,6 +50,7 @@ public class RaceEventGraphQLController {
     public RaceEvent createAssessment(@Argument RaceEventInput input) {
         RaceEvent entity = input.toEntity();
         RaceEventBO.determineLeaderboard(entity);
+        entity.setLeaderboardPosition(RaceEventBO.determineLeaderboard(entity));
         entity.setCreatedDateTime(CisUtility.getCurrentDate("yyyy-MM-dd hh:mm:ss"));
         return repo.save(entity);
     }

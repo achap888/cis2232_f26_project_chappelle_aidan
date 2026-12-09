@@ -33,9 +33,10 @@ public class RaceEvent {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Size(max = 10)
+    @Size(min = 10, max = 10)
     @NotNull
     @Column(name = "raceDate", nullable = false, length = 10)
+    @NotBlank(message = "Race date is required.")
     private String raceDate;
 
     @Size(max = 19)
@@ -52,7 +53,6 @@ public class RaceEvent {
     @NotNull
     @Column(name = "driverName", nullable = false, length = 100)
     @Size(max = 30, message = "Driver name must not exceed 100 characters.")
-    @NotBlank(message = "Driver name is required.")
     private String driverName;
 
     @NotNull

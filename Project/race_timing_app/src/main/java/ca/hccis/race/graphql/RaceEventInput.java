@@ -56,12 +56,24 @@ public class RaceEventInput {
         this.driverName = driverName;
     }
 
+    public Double getDriverLapTime() {
+        return driverLapTime;
+    }
+
+    public void setDriverLapTime(Double driverLapTime) {
+        this.driverLapTime = driverLapTime;
+    }
+
     public Integer getLapNumber() {
         return lapNumber;
     }
 
     public void setLapNumber(Integer lapNumber) {
         this.lapNumber = lapNumber;
+    }
+
+    public void setRaceTotalLaps(Integer raceTotalLaps) {
+        this.raceTotalLaps = raceTotalLaps;
     }
 
     public Integer getRaceTotalLaps() {

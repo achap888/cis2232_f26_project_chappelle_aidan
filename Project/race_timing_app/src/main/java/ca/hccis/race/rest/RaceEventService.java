@@ -7,13 +7,23 @@ import com.google.gson.Gson;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
+import org.hibernate.validator.internal.engine.ConstraintViolationImpl;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.*;
 
 //import jakarta.ws.rs.*;
 //import jakarta.ws.rs.core.MediaType;
 //import jakarta.ws.rs.core.Response;
+import java.lang.module.ResolutionException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -37,7 +47,9 @@ public class RaceEventService {
         this.repo = repo;
     }
 
+    // @Operation gives a description of the service when using Swagger
     @Operation(summary = "Service to get all the race events")
+    // Get - list all
     @GetMapping
     public ResponseEntity<List<RaceEvent>> getAll() {
 
@@ -52,21 +64,34 @@ public class RaceEventService {
         return ResponseEntity.ok(raceEvents);
     }
 
+    // @Operation gives a description of the service when using Swagger
+    @Operation(summary = "Service to get race events by id")
+    @ApiResponse(responseCode = "200")
+    @ApiResponse(responseCode = "204")
+    // Get - data from the table by id via the url path
     @GetMapping("/{id}")
     public ResponseEntity<RaceEvent> getById(@PathVariable Integer id) {
 
         Optional<RaceEvent> theRace = repo.findById(id);
         Gson gson = new Gson();
-        String raceJson = gson.toJson(theRace.get());
-        System.out.println();
-        System.out.println(raceJson);
-        System.out.println();
+        if (theRace.isPresent()) {
+            String raceJson = gson.toJson(theRace.get());
+            System.out.println();
+            System.out.println(raceJson);
+            System.out.println();
 
-        return repo.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.noContent().build());
+            return repo.findById(id)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.noContent().build());
+        }
+        return ResponseEntity.noContent().build();
     }
 
+    // @Operation gives a description of the service when using Swagger
+    @Operation(summary = "Service to delete race events by id")
+    // Post - delete data from the table via the url path
+    @ApiResponse(responseCode = "200")
+    @ApiResponse(responseCode = "204")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
 
@@ -78,6 +103,12 @@ public class RaceEventService {
                 .orElse(ResponseEntity.noContent().build());
     }
 
+    // @Operation gives a description of the service when using Swagger
+    @Operation(summary = "Service to add a race event")
+    @ApiResponse(responseCode = "200")
+    @ApiResponse(responseCode = "400")
+    @ApiResponse(responseCode = "422")
+    // Post - add data to the table via the request body
     @PostMapping
     public ResponseEntity<RaceEvent> create(
             @RequestBody RaceEvent obj) {
@@ -88,18 +119,58 @@ public class RaceEventService {
             obj.setId(null);
         }
 
-        RaceEvent saved = repo.save(obj);
+        try {
+            repo.save(obj);
+        } catch (Exception e) {
 
-        return ResponseEntity.ok(saved);
+            // Get to the ConstraintViolationsException since that's
+            // the root cause and is where the message template is
+            if (e instanceof ConstraintViolationException cve) {
+                // For each; only need first one for error message
+                ArrayList<String> error = new ArrayList<>();
+                cve.getConstraintViolations().forEach(cv -> {error.add(cv.getMessage());});
+
+                // If invalid constraints, return error 422 - unprocessable content
+                return ResponseEntity.unprocessableContent().build();
+            }
+            // If the error wasn't a constraint violation, just send a bad request
+            return ResponseEntity.badRequest().build();
+        }
+
+        return ResponseEntity.ok(repo.save(obj));
     }
 
+    // @Operation gives a description of the service when using Swagger
+    @Operation(summary = "Service to update race events by id")
+    @ApiResponse(responseCode = "200")
+    @ApiResponse(responseCode = "400")
+    @ApiResponse(responseCode = "422")
+    // Put - update row in table via the request body, given by id via the url path
     @PutMapping("/{id}")
     public ResponseEntity<RaceEvent> update(
             @PathVariable Integer id,
             @RequestBody RaceEvent obj) {
-
         obj.setId(id);
         obj.setLeaderboardPosition(RaceEventBO.determineLeaderboard(obj));
+
+        try {
+            repo.save(obj);
+        } catch (Exception e) {
+
+            // Get to the ConstraintViolationsException since that's
+            // the root cause and is where the message template is
+            if (e.getCause().getCause() instanceof ConstraintViolationException cve) {
+                // For each; only need first one for error message
+                ArrayList<String> error = new ArrayList<>();
+                cve.getConstraintViolations().forEach(cv -> {error.add(cv.getMessage());});
+
+                // If invalid constraints, return error 422 - unprocessable content
+                return ResponseEntity.unprocessableContent().build();
+            }
+            // If the error wasn't a constraint violation, just send a bad request
+            return ResponseEntity.badRequest().build();
+        }
+        // If no errors, return ok
         return ResponseEntity.ok(repo.save(obj));
     }
 }
