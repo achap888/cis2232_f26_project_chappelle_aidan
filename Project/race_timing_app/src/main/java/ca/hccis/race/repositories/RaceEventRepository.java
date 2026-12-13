@@ -5,6 +5,7 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface RaceEventRepository extends CrudRepository<RaceEvent, Integer> {
@@ -20,4 +21,6 @@ public interface RaceEventRepository extends CrudRepository<RaceEvent, Integer> 
     //https://www.baeldung.com/spring-jpa-like-queries
     List<RaceEvent> findByTrackNameContaining(String name);
     List<RaceEvent> findByDriverNameContaining(String name);
+    Iterable<RaceEvent> findByRaceDateContaining(String raceDate);
+    Iterable<RaceEvent> findAllById(Integer id);
 }

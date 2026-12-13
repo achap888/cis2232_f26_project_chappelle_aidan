@@ -17,6 +17,9 @@ import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,6 +29,7 @@ import org.springframework.web.bind.annotation.*;
 import java.lang.module.ResolutionException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -45,23 +49,6 @@ public class RaceEventService {
     @Autowired
     public RaceEventService(RaceEventRepository repo) {
         this.repo = repo;
-    }
-
-    // @Operation gives a description of the service when using Swagger
-    @Operation(summary = "Service to get all the race events")
-    // Get - list all
-    @GetMapping
-    public ResponseEntity<List<RaceEvent>> getAll() {
-
-        Iterable<RaceEvent> raceEventsIterable = repo.findAll();
-        List<RaceEvent> raceEvents = new ArrayList<>();
-        raceEventsIterable.forEach(raceEvents::add);
-
-        if (raceEvents == null || raceEvents.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-
-        return ResponseEntity.ok(raceEvents);
     }
 
     // @Operation gives a description of the service when using Swagger
@@ -89,9 +76,9 @@ public class RaceEventService {
 
     // @Operation gives a description of the service when using Swagger
     @Operation(summary = "Service to delete race events by id")
-    // Post - delete data from the table via the url path
     @ApiResponse(responseCode = "200")
     @ApiResponse(responseCode = "204")
+    // Post - delete data from the table via the url path
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
 
@@ -120,7 +107,7 @@ public class RaceEventService {
         }
 
         try {
-            repo.save(obj);
+            return ResponseEntity.ok(repo.save(obj));
         } catch (Exception e) {
 
             // Get to the ConstraintViolationsException since that's
@@ -136,8 +123,6 @@ public class RaceEventService {
             // If the error wasn't a constraint violation, just send a bad request
             return ResponseEntity.badRequest().build();
         }
-
-        return ResponseEntity.ok(repo.save(obj));
     }
 
     // @Operation gives a description of the service when using Swagger

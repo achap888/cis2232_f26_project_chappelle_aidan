@@ -13,13 +13,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
+import org.springframework.data.annotation.Id;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -48,10 +47,57 @@ public class RaceEventController {
     private static final Logger logger = LoggerFactory.getLogger(RaceEventController.class);
 
     @RequestMapping("")
-    public String home(Model model) {
-        Iterable<RaceEvent> raceEvents = _rer.findAll();
-        model.addAttribute("raceEvents",raceEvents);
+    public String home(Model model, String trackName, Integer id, String driverName, String raceDate) {
+
+        //***************************************
+        //Show all the squash matches in May
+        //S5 Note this is using a method from the repostiory other than findAllById which is one of
+        //   the requirements for S5.
+        //***************************************
+        for(RaceEvent current: _rer.findByTrackNameContaining(trackName)) {
+            model.addAttribute("raceEvent", current);
+        }
+        for(RaceEvent current: _rer.findByDriverNameContaining(driverName)) {
+            model.addAttribute("raceEvent", current);
+        }
+
+        // 4 searches is probably not necessary for S5, but it is easy to implement
+        if (id != null && id != 0) { // TODO 21 DONE - Fix id search
+            // This is not Spring's CRUD id search, could not get it to work as it kept
+            // throwing exception that 'id' was not found on object of type 'Optional'
+            // so made Iterable that does this instead. It works as it is expected to.
+            Iterable<RaceEvent> raceEvents = _rer.findAllById(id);
+            model.addAttribute("raceEvents", raceEvents);
+        } else if (trackName != null && !trackName.isEmpty()) {
+            Iterable<RaceEvent> raceEvents = _rer.findByTrackNameContaining(trackName);
+            model.addAttribute("raceEvents", raceEvents);
+        } else if  (driverName != null && !driverName.isEmpty()) {
+            Iterable<RaceEvent> raceEvents = _rer.findByDriverNameContaining(driverName);
+            model.addAttribute("raceEvents", raceEvents);
+        } else if (raceDate != null && !raceDate.isEmpty()) {
+            Iterable<RaceEvent> raceEvents = _rer.findByRaceDateContaining(raceDate);
+            model.addAttribute("raceEvents", raceEvents);
+        } else {
+            Iterable<RaceEvent> raceEvents = _rer.findAll();
+            model.addAttribute("raceEvents", raceEvents);
+        }
         return "raceevent/list";
+    }
+
+    @GetMapping("/raceevent")
+    public String listRacesByTrackName(
+            @RequestParam(required = false) String trackName,
+            Model model) {
+
+        if (trackName == null || trackName.isEmpty()) {
+            model.addAttribute("trackName", _rer.findAll());
+        } else {
+            model.addAttribute("trackName",
+                    _rer.findByTrackNameContaining(trackName));
+        }
+
+        model.addAttribute("trackName", trackName);
+        return "raceevent";
     }
 
     /**

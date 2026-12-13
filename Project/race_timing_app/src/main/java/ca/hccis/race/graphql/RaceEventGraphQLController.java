@@ -16,7 +16,6 @@ import java.util.Optional;
 @Controller
 public class RaceEventGraphQLController {
     // TODO 17 DONE - GraphQL setup to view / add entities
-    // TODO 18 - 4 Unit tests setup (Two related to testing the REST services) determine where to put this
     private final RaceEventRepository repo;
 
     public RaceEventGraphQLController(RaceEventRepository repo) {
