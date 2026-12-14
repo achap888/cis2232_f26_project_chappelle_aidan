@@ -49,14 +49,11 @@ public class RaceEventController {
     @RequestMapping("")
     public String home(Model model, String trackName, Integer id, String driverName, String raceDate) {
 
-        //***************************************
-        //Show all the squash matches in May
-        //S5 Note this is using a method from the repostiory other than findAllById which is one of
-        //   the requirements for S5.
-        //***************************************
+        // Find by Track Name
         for(RaceEvent current: _rer.findByTrackNameContaining(trackName)) {
             model.addAttribute("raceEvent", current);
         }
+        // Find by Driver Name
         for(RaceEvent current: _rer.findByDriverNameContaining(driverName)) {
             model.addAttribute("raceEvent", current);
         }
@@ -204,6 +201,7 @@ public class RaceEventController {
             valid = false;
             bindingResult.addError(new ObjectError("raceEvent", "Current lap number must not be higher than existing lap numbers."));
         }
+        // If current lap number already exists
         if (raceEventValidationBO.validateLapNumberDoesNotExist(raceEvent)) {
             valid = false;
             bindingResult.addError(new ObjectError("raceEvent", "Current lap number must not already exist."));
